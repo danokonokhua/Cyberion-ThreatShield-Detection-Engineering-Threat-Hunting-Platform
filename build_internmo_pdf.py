@@ -159,7 +159,7 @@ class NumberedCanvas(canvas.Canvas):
         self.setFillColor(colors.HexColor("#64748b"))
 
         # Running Header
-        self.drawString(54, 755, "INTERNMO CYBERSECURITY INTERNSHIP  |  CANDIDATE ID: Inter3752")
+        self.drawString(54, 755, "INTERNMO CYBERSECURITY INTERNSHIP  |  DANIEL OKONOHUA (ID: Inter3752)")
         self.drawRightString(558, 755, "PROJECT: CDL-DET-V2 (CYBERION THREATSHIELD)")
         self.setStrokeColor(colors.HexColor("#cbd5e1"))
         self.setLineWidth(0.6)
@@ -274,7 +274,7 @@ def build_pdf():
     story.append(HRFlowable(width="100%", thickness=2.5, color=colors.HexColor('#0284c7'), spaceAfter=25))
 
     metadata_data = [
-        [Paragraph("<b>Candidate Name / Role:</b>", body_style), Paragraph("Detection Engineer & Threat Hunter", body_style)],
+        [Paragraph("<b>Candidate Name / Role:</b>", body_style), Paragraph("<b>Daniel Okonohua</b>  |  Detection Engineer & Threat Hunter", body_style)],
         [Paragraph("<b>Intern Candidate ID:</b>", body_style), Paragraph("<b>Inter3752</b>", ParagraphStyle('ID', parent=body_style, fontName='Helvetica-Bold', textColor=colors.HexColor('#0284c7')))],
         [Paragraph("<b>Project Code / Version:</b>", body_style), Paragraph("CDL-DET-V2 | Version 2.0 (Engineering Track)", body_style)],
         [Paragraph("<b>Evaluation Period:</b>", body_style), Paragraph("4-Week Engineering Sprint (Completed November 2026)", body_style)],
@@ -296,7 +296,7 @@ def build_pdf():
 
     story.append(Spacer(1, 40))
     exec_badge = Table([[
-        Paragraph("<b>EXECUTIVE ATTESTATION:</b> This document constitutes the certified final analytical portfolio for Intern ID <b>Inter3752</b>. All detection rules, hunting hypotheses, forensic timelines, and response playbooks were produced and validated against authentic adversary emulation telemetry (The Mordor Project, EVTX-ATTACK-SAMPLES, and Splunk BOTS v3). Zero software development or simulated placeholder content was utilized.", callout_style)
+        Paragraph("<b>EXECUTIVE ATTESTATION:</b> This document constitutes the certified final analytical portfolio for <b>Daniel Okonohua</b> (Intern ID: <b>Inter3752</b>). All detection rules, hunting hypotheses, forensic timelines, and response playbooks were produced and validated against authentic adversary emulation telemetry (The Mordor Project, EVTX-ATTACK-SAMPLES, and Splunk BOTS v3). Zero software development or simulated placeholder content was utilized.", callout_style)
     ]], colWidths=[504])
     exec_badge.setStyle(TableStyle([
         ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#f0fdf4')),
@@ -598,12 +598,11 @@ def build_pdf():
     attestation_box = Table([[
         Paragraph(
             "<b>CANDIDATE SIGN-OFF & VERIFICATION DETAILS:</b><br/>"
-            "• <b>Intern ID:</b> Inter3752<br/>"
+            "• <b>Candidate Name:</b> Daniel Okonohua<br/>"
+            "• <b>Intern Candidate ID:</b> Inter3752<br/>"
             "• <b>Project Name:</b> Cyberion ThreatShield Detection Engineering & Threat Hunting Platform<br/>"
             "• <b>Project Code:</b> CDL-DET-V2<br/>"
             "• <b>GitHub Repository:</b> <font color='#0284c7'><u>https://github.com/danokonokhua/Cyberion-ThreatShield-Detection-Engineering-Threat-Hunting-Platform</u></font><br/>"
-            "• <b>Git Commit ID:</b> <code>bfa3470</code> (Main Branch - Clean Tree)<br/>"
-            "• <b>Deliverables Complete:</b> 17 Sigma Rules, 2 Threat Hunts, 2 Incident Cases, 3 IR Playbooks, 3 FP Tuning Logs, ATT&CK Matrix, Data Dictionary, and Executive Deck.<br/>"
             "• <b>Status:</b> 100% Complete & Formally Submitted for Final Grading.",
             body_style
         )

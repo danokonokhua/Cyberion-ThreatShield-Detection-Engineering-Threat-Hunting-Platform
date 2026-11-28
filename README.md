@@ -1,9 +1,10 @@
 # Cyberion ThreatShield Detection Engineering & Threat Hunting Platform
-**Project Code:** CDL-DET-V2  
+**Program:** Internmo Cybersecurity Internship Capstone Project  
+**Candidate Name:** Daniel Okonohua | **Intern Candidate ID:** Inter3752  
+**Project Code:** CDL-DET-V2 | **Version:** 2.0  
 **Organization:** Cyberion Defense Labs — Managed Security Services  
-**Practice:** Detection Engineering & Threat Hunting Practice  
-**Classification:** Internal Use — Engineering Program (Individual Contributor Track)  
-**Version:** 2.0  
+**Track:** Individual Contributor (IC) — Detection Engineering & SOC Operations  
+**Final PDF Report:** [**`Internmo_Cybersecurity_Final_Project_Report_Inter3752.pdf`**](Internmo_Cybersecurity_Final_Project_Report_Inter3752.pdf)  
 
 ---
 
