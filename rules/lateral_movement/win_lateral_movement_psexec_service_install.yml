@@ -1,0 +1,31 @@
+title: Remote Service Installation Indicative of PsExec Execution (Event 7045)
+id: 71829304-4819-4821-9182-837461920011
+status: production
+description: Detects Windows System Event ID 7045 registering a service associated with Sysinternals PsExec (e.g. PSEXESVC) or randomized service executables executing from admin shares or Temp paths.
+references:
+    - https://attack.mitre.org/techniques/T1543/003/
+    - https://attack.mitre.org/techniques/T1021/002/
+author: Lead Detection Engineer, Cyberion Defense Labs
+date: 2026/11/28
+tags:
+    - attack.lateral_movement
+    - attack.persistence
+    - attack.t1543.003
+logsource:
+    product: windows
+    service: system
+detection:
+    selection_psexec:
+        EventID: 7045
+        ServiceName|contains: 'PSEXESVC'
+    selection_suspicious_path:
+        EventID: 7045
+        ImagePath|contains:
+            - '%SystemRoot%\Temp\'
+            - 'C:\Windows\Temp\'
+            - 'ADMIN$\'
+            - 'C$\'
+    condition: selection_psexec or selection_suspicious_path
+falsepositives:
+    - Authorized remote IT administration using Sysinternals PsExec or legitimate deployment software.
+level: high

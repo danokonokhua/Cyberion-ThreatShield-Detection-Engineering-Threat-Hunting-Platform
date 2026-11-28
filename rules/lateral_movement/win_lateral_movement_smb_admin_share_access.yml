@@ -1,0 +1,31 @@
+title: Suspicious Administrative Network Share Write Activity
+id: 84910293-1829-4721-a182-948172630012
+status: production
+description: Detects access and write operations to hidden administrative network shares (C$, ADMIN$, IPC$) using net.exe or SMB operations, which frequently precedes remote payload execution and lateral movement.
+references:
+    - https://attack.mitre.org/techniques/T1021/002/
+author: Lead Detection Engineer, Cyberion Defense Labs
+date: 2026/11/28
+tags:
+    - attack.lateral_movement
+    - attack.t1021.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_net:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+        CommandLine|contains:
+            - ' use '
+            - 'use '
+    selection_shares:
+        CommandLine|contains:
+            - '\C$'
+            - '\ADMIN$'
+            - '\IPC$'
+    condition: selection_net and selection_shares
+falsepositives:
+    - Backup software agents or systems administrators mapping remote shares for maintenance.
+level: medium

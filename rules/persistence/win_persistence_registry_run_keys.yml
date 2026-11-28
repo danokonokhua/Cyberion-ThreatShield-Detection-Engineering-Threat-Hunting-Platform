@@ -1,0 +1,30 @@
+title: Suspicious Registry Run Key Modification via Reg Utility
+id: 8192a71e-d890-4826-b183-4a112f450005
+status: production
+description: Detects command-line modification of Windows Run/RunOnce registry keys using reg.exe to establish persistence across user logons.
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+author: Lead Detection Engineer, Cyberion Defense Labs
+date: 2026/11/28
+tags:
+    - attack.persistence
+    - attack.t1547.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_reg:
+        Image|endswith: '\reg.exe'
+        CommandLine|contains:
+            - ' add '
+            - 'add '
+    selection_keys:
+        CommandLine|contains:
+            - '\CurrentVersion\Run'
+            - '\CurrentVersion\RunOnce'
+            - '\CurrentVersion\RunServices'
+            - '\CurrentVersion\Policies\Explorer\Run'
+    condition: selection_reg and selection_keys
+falsepositives:
+    - Legitimate software installers registering automatic startup components during deployment.
+level: medium

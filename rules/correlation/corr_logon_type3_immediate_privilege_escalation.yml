@@ -1,0 +1,31 @@
+title: Multi-Stage Correlation - Remote Network Logon Followed by Immediate Service Installation (Lateral Movement)
+id: d12e3f4a-5b6c-7d8e-9f0a-1b2c3d4e5016
+status: production
+description: Correlates an incoming Network Logon (Event ID 4624, Logon Type 3) with an immediate assignment of administrative privileges (Event ID 4672) and a newly installed Windows Service (Event ID 7045) on the destination system within a 30-second window. This is the direct signature of PsExec / Impacket psexec lateral execution.
+references:
+    - https://attack.mitre.org/techniques/T1021/002/
+    - https://attack.mitre.org/techniques/T1078/002/
+    - https://attack.mitre.org/techniques/T1543/003/
+author: Lead Detection Engineer, Cyberion Defense Labs
+date: 2026/11/28
+tags:
+    - attack.lateral_movement
+    - attack.privilege_escalation
+    - attack.persistence
+    - attack.t1021.002
+    - attack.t1543.003
+logsource:
+    category: correlation
+    product: windows
+detection:
+    event_1_logon:
+        EventID: 4624
+        LogonType: 3
+    event_2_privilege:
+        EventID: 4672
+    event_3_service:
+        EventID: 7045
+    condition: event_1_logon | event_2_privilege | event_3_service by TargetLogonId within 30s
+falsepositives:
+    - Authorized remote management software (e.g., MECM / SCCM push installs or vulnerability scanner agent deployment).
+level: high

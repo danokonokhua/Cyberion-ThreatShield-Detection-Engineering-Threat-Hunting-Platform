@@ -1,0 +1,167 @@
+{
+  "name": "Cyberion ThreatShield - CDL-DET-V2 ATT&CK Coverage Matrix",
+  "versions": {
+    "attack": "14",
+    "navigator": "4.8.0",
+    "layer": "4.3"
+  },
+  "domain": "enterprise-attack",
+  "description": "Defensible detection coverage matrix for Cyberion Defense Labs (CDL-DET-V2). Mapped against Sigma rule library and real adversary emulation telemetry.",
+  "gradient": {
+    "colors": [
+      "#ff6666",
+      "#ffe066",
+      "#5cd65c"
+    ],
+    "minValue": 0,
+    "maxValue": 2
+  },
+  "legendItems": [
+    {
+      "color": "#5cd65c",
+      "label": "Covered (Score: 2) - Tested with robust Sigma rule in library"
+    },
+    {
+      "color": "#ffe066",
+      "label": "Partially Covered (Score: 1) - Single-source heuristic or procedural variation gap"
+    },
+    {
+      "color": "#ff6666",
+      "label": "Not Covered (Score: 0) - Active visibility gap identified for engineering backlog"
+    }
+  ],
+  "techniques": [
+    {
+      "techniqueID": "T1566.001",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by corr_macro_word_spawning_powershell_network.yml (UUID: c01a2b3c-4d5e-6f7a-8b9c-0d1e2f3a4015)"
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by win_execution_powershell_obfuscated_download.yml (UUID: c8d29b12-4c27-4f62-8e11-3051d38be001)"
+    },
+    {
+      "techniqueID": "T1047",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by win_execution_wmi_process_creation.yml (UUID: a14c338e-87d2-43bb-a12b-2e9124a91002)"
+    },
+    {
+      "techniqueID": "T1218.005",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by win_execution_mshta_spawn_child.yml (UUID: f45091b1-6a23-44f2-9512-dc88b14a0003)"
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by win_persistence_schtasks_suspicious_folder.yml (UUID: 5b6c8a22-31d1-419b-a010-0a8163f91004) and corr_unusual_parent_certutil_to_schtasks.yml"
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by win_persistence_registry_run_keys.yml (UUID: 8192a71e-d890-4826-b183-4a112f450005)"
+    },
+    {
+      "techniqueID": "T1003.001",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by win_credential_access_lsass_procdump.yml and win_credential_access_sysmon_lsass_access.yml (UUID: 3c918a72-7481-42a9-9182-5b9182730008)"
+    },
+    {
+      "techniqueID": "T1558.003",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by win_credential_access_kerberoast_rc4.yml (UUID: f1a92845-9271-4682-bb30-019283740007)"
+    },
+    {
+      "techniqueID": "T1070.001",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by win_defense_evasion_wevtutil_log_clearing.yml (UUID: 9a812734-b912-4c81-8172-192837460009)"
+    },
+    {
+      "techniqueID": "T1055.001",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by win_defense_evasion_create_remote_thread_svchost.yml (UUID: 28374619-a912-4821-bc34-918273640010)"
+    },
+    {
+      "techniqueID": "T1543.003",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by win_lateral_movement_psexec_service_install.yml (UUID: 71829304-4819-4821-9182-837461920011) and corr_logon_type3_immediate_privilege_escalation.yml"
+    },
+    {
+      "techniqueID": "T1021.002",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by win_lateral_movement_smb_admin_share_access.yml (UUID: 84910293-1829-4721-a182-948172630012)"
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by win_c2_lolbin_certutil_network_connection.yml (UUID: 19283746-c819-4821-a182-918273640014)"
+    },
+    {
+      "techniqueID": "T1071.004",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by zeek_c2_dns_excessive_txt_queries.yml (UUID: 93847291-b819-4821-8271-918273640013)"
+    },
+    {
+      "techniqueID": "T1078.002",
+      "score": 2,
+      "color": "#5cd65c",
+      "comment": "Covered by corr_logon_type3_immediate_privilege_escalation.yml (UUID: d12e3f4a-5b6c-7d8e-9f0a-1b2c3d4e5016)"
+    },
+    {
+      "techniqueID": "T1082",
+      "score": 1,
+      "color": "#ffe066",
+      "comment": "Partially Covered - System information discovery commands (systeminfo, hostname) observed in Threat Hunt 1; targeted for automated threshold rule."
+    },
+    {
+      "techniqueID": "T1087.001",
+      "score": 1,
+      "color": "#ffe066",
+      "comment": "Partially Covered - Local account discovery (net user, whoami) tracked via Threat Hunt 1; baseline noisy in dev subnets."
+    },
+    {
+      "techniqueID": "T1021.001",
+      "score": 1,
+      "color": "#ffe066",
+      "comment": "Partially Covered - RDP logon type 10 logged via WinEvent 4624; lacks protocol-level anomalous session duration correlation."
+    },
+    {
+      "techniqueID": "T1036.005",
+      "score": 1,
+      "color": "#ffe066",
+      "comment": "Partially Covered - Masquerading path heuristics active in Sysmon Process Create; unicode/right-to-left override detection pending."
+    },
+    {
+      "techniqueID": "T1056.001",
+      "score": 0,
+      "color": "#ff6666",
+      "comment": "Not Covered - Keylogging via low-level Windows API hooks not currently captured in standard Sysmon configuration."
+    },
+    {
+      "techniqueID": "T1048",
+      "score": 0,
+      "color": "#ff6666",
+      "comment": "Not Covered - Exfiltration over alternative protocol (ICMP/raw sockets) requires expanded Zeek protocol analyzers."
+    },
+    {
+      "techniqueID": "T1134",
+      "score": 0,
+      "color": "#ff6666",
+      "comment": "Not Covered - Access token manipulation (token stealing/duplication) requires ETW Microsoft-Windows-Threat-Intelligence provider."
+    }
+  ]
+}

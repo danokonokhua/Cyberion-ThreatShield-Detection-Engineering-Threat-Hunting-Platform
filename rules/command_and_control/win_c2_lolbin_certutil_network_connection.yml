@@ -1,0 +1,46 @@
+title: LOLBin Certutil Initiating Outbound Network Connection (Sysmon EID 3)
+id: 19283746-c819-4821-a182-918273640014
+status: production
+description: Detects Sysmon Event ID 3 where certutil.exe establishes an external outbound network connection. Certutil is a built-in Certificate Authority tool frequently abused as a Living-off-the-Land binary to download malware payloads (-urlcache -f).
+references:
+    - https://attack.mitre.org/techniques/T1105/
+    - https://lolbas-project.github.io/lolbas/Binaries/Certutil/
+author: Lead Detection Engineer, Cyberion Defense Labs
+date: 2026/11/28
+tags:
+    - attack.command_and_control
+    - attack.defense_evasion
+    - attack.t1105
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 3
+        Image|endswith: '\certutil.exe'
+        Initiated: 'true'
+    filter_internal:
+        DestinationIp|startswith:
+            - '10.'
+            - '192.168.'
+            - '172.16.'
+            - '172.17.'
+            - '172.18.'
+            - '172.19.'
+            - '172.20.'
+            - '172.21.'
+            - '172.22.'
+            - '172.23.'
+            - '172.24.'
+            - '172.25.'
+            - '172.26.'
+            - '172.27.'
+            - '172.28.'
+            - '172.29.'
+            - '172.30.'
+            - '172.31.'
+            - '127.'
+    condition: selection and not filter_internal
+falsepositives:
+    - Enterprise PKI CRL (Certificate Revocation List) updates if fetched directly over public HTTP/HTTPS without an internal proxy.
+level: high

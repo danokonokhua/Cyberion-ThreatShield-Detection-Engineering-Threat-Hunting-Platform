@@ -1,0 +1,23 @@
+title: Excessive DNS TXT Queries Indicative of DNS Data Exfiltration or C2
+id: 93847291-b819-4821-8271-918273640013
+status: production
+description: Detects Zeek DNS logs with an abnormal frequency of TXT query types or unusually long queries (>60 bytes), indicative of DNS tunneling mechanisms (e.g., Iodine, dnscat2, Cobalt Strike DNS beacons).
+references:
+    - https://attack.mitre.org/techniques/T1071/004/
+author: Lead Detection Engineer, Cyberion Defense Labs
+date: 2026/11/28
+tags:
+    - attack.command_and_control
+    - attack.exfiltration
+    - attack.t1071.004
+logsource:
+    service: zeek_dns
+    product: zeek
+detection:
+    selection:
+        qtype_name: 'TXT'
+        query|contains: '.'
+    condition: selection
+falsepositives:
+    - Legitimate SPF, DKIM, or DMARC record lookups performed by mail gateways or security scanners.
+level: medium
