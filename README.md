@@ -70,7 +70,10 @@ This repository replaces informal, tribal SOC detection logic with a **defensibl
 | **FP Tuning Log** | 3+ Documented rule tuning passes | **Completed (3 Passes)** | [`tuning/fp_tuning_log.md`](file:///c:/Users/okdan/Desktop/Cyber%20Security%20Road%20Map/Internmo_files/Project%20files/Cyberion%20ThreatShield%20Detection%20Engineering%20&%20Threat%20Hunting%20Platform/tuning/fp_tuning_log.md) |
 | **Executive Summary** | Non-technical business report | **Completed** | [`docs/03_executive_summary.md`](file:///c:/Users/okdan/Desktop/Cyber%20Security%20Road%20Map/Internmo_files/Project%20files/Cyberion%20ThreatShield%20Detection%20Engineering%20&%20Threat%20Hunting%20Platform/docs/03_executive_summary.md) |
 | **Methodology Document** | Empirical verification & provenance | **Completed** | [`docs/02_methodology.md`](file:///c:/Users/okdan/Desktop/Cyber%20Security%20Road%20Map/Internmo_files/Project%20files/Cyberion%20ThreatShield%20Detection%20Engineering%20&%20Threat%20Hunting%20Platform/docs/02_methodology.md) |
-| **Executive Slide Deck** | 10-slide summary briefing | **Completed** | [`presentation/executive_briefing_slides.md`](file:///c:/Users/okdan/Desktop/Cyber%20Security%20Road%20Map/Internmo_files/Project%20files/Cyberion%20ThreatShield%20Detection%20Engineering%20&%20Threat%20Hunting%20Platform/presentation/executive_briefing_slides.md) |
+| **Executive Slide Deck** | 10-slide PowerPoint & Markdown deck | **Completed (`.pptx` + `.md`)** | [`presentation/Cyberion_ThreatShield_Executive_Briefing.pptx`](presentation/Cyberion_ThreatShield_Executive_Briefing.pptx) |
+| **Rule Validation Evidence** | 100% of rules tested against logs | **Completed (17/17 PASS, 0 FP)** | [`docs/04_rule_validation_evidence.md`](docs/04_rule_validation_evidence.md) |
+| **Severity Rationale** | Separate rationale per rule | **Completed (17 Rules)** | [`docs/05_severity_rationale.md`](docs/05_severity_rationale.md) |
+| **Telemetry & Test Harness** | Sample logs + Python/Jupyter | **Completed (39 Events + Notebook)** | [`scripts/validate_rules.py`](scripts/validate_rules.py) & [`notebooks/log_analysis_and_rule_validation.ipynb`](notebooks/log_analysis_and_rule_validation.ipynb) |
 
 ---
 

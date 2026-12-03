@@ -81,6 +81,10 @@ The query returned unauthorized remote file write events targeting server `DB-SR
 * **Tool Profile:** The signature matches an Impacket `psexec.py` or Cobalt Strike remote execution payload executed via SMB and RPC.
 * **Corroborating Telemetry:** Confirmed that host `10.0.4.15` was the same workstation flagged in Threat Hunt 001, proving lateral propagation.
 
+### 4.3 Negative & Ruled-Out Findings
+* **Mail Gateway DNS TXT Queries (`10.0.1.25`):** Checked Zeek `dns.log` for covert DNS-based lateral coordination or exfiltration; observed `_dmarc.microsoft.com` TXT lookup at `1732785000.000` from `10.0.1.25`. **Ruled out** as standard DMARC mail authentication.
+* **Workstation-to-Workstation `IPC$` Enumeration:** Queried Windows Security Event 5140/5145 across HR and Dev subnets (`10.0.4.11`, `10.0.4.12`) for unauthorized `C$` writes; **negative result** (only standard domain controller replication and machine account Kerberos renewals `WKSTN-HR-011$` observed).
+
 ---
 
 ## 5. Conclusion & Action Items

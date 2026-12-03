@@ -1,34 +1,61 @@
-title: Multi-Stage Correlation - Ingress Tool Download Followed by Scheduled Task Persistence
-id: e23f4a5b-6c7d-8e9f-0a1b-2c3d4e5f6017
+title: LOLBin Ingress Tool Download Execution
+id: e23f4a5b-6c7d-8e9f-0a1b-2c3d4e5f6011
+name: lolbin_ingress_download
 status: production
-description: Correlates an ingress tool transfer via LOLBins (certutil.exe, bitsadmin.exe, powershell.exe) with subsequent execution of schtasks.exe registering a persistent task pointing to the downloaded binary within 120 seconds.
-references:
-    - https://attack.mitre.org/techniques/T1105/
-    - https://attack.mitre.org/techniques/T1053/005/
-author: Lead Detection Engineer, Cyberion Defense Labs
-date: 2026/11/28
-tags:
-    - attack.persistence
-    - attack.command_and_control
-    - attack.t1105
-    - attack.t1053.005
+description: Base detection for certutil or bitsadmin downloading remote files.
 logsource:
-    category: correlation
+    category: process_creation
     product: windows
 detection:
-    event_1_download:
+    selection:
         Image|endswith:
             - '\certutil.exe'
             - '\bitsadmin.exe'
         CommandLine|contains:
             - 'urlcache'
             - 'transfer'
-    event_2_persist:
+    condition: selection
+level: medium
+---
+title: Scheduled Task Creation Execution
+id: e23f4a5b-6c7d-8e9f-0a1b-2c3d4e5f6012
+name: schtasks_create_execution
+status: production
+description: Base detection for scheduled task registration via schtasks.exe.
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
         Image|endswith: '\schtasks.exe'
         CommandLine|contains:
             - '/create'
             - '-create'
-    condition: event_1_download | event_2_persist by User within 120s
+    condition: selection
+level: low
+---
+title: Multi-Stage Correlation - Ingress Tool Download Followed by Scheduled Task Persistence
+id: e23f4a5b-6c7d-8e9f-0a1b-2c3d4e5f6017
+status: production
+description: Correlates an ingress tool transfer via LOLBins (certutil.exe, bitsadmin.exe) with subsequent execution of schtasks.exe registering a persistent task within 120 seconds.
+references:
+    - https://attack.mitre.org/techniques/T1105/
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Daniel Okonohua, Lead Detection Engineer, Cyberion Defense Labs
+date: 2026/11/28
+tags:
+    - attack.persistence
+    - attack.command_and_control
+    - attack.t1105
+    - attack.t1053.005
+correlation:
+    type: temporal
+    rules:
+        - lolbin_ingress_download
+        - schtasks_create_execution
+    group-by:
+        - User
+    timespan: 120s
 falsepositives:
     - Administrative maintenance scripts downloading and scheduling routine diagnostics.
 level: high

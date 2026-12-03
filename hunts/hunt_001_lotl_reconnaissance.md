@@ -80,6 +80,12 @@ Analysis of host `WKSTN-FIN-042` (`10.0.4.42`) revealed a burst of discovery act
   3. `nltest /dclist:CORP`: Locating primary Domain Controllers for subsequent Kerberoasting and lateral movement.
   4. `tasklist /v`: Checking for running EDR/AV security software (e.g. `MsMpEng.exe`, `Cortex.exe`).
 
+### 4.3 Negative & Ruled-Out Findings (Honest Scope Reporting)
+Per SOC hunting standards, benign hypotheses and parallel leads checked during this hunt were explicitly recorded:
+* **Developer Subnet (`WKSTN-DEV-003`, `CORP\j_doe`):** Observed `ipconfig /all` at `09:00:01 UTC` without accompanying privilege/domain enumeration (`net group`, `nltest`). **Ruled out** as routine developer network troubleshooting (cardinality = 1, below threshold $\ge 4$).
+* **HR Workstation (`WKSTN-HR-011`, `NT AUTHORITY\SYSTEM`):** Observed automated PowerShell execution at `08:05:12 UTC` under `CcmExec.exe` referencing `C:\Windows\CCM\Cache\pkg04\install.ps1`. **Ruled out** as authorized MECM/SCCM software deployment.
+* **Scheduled Task Persistence via `schtasks.exe` on `WKSTN-DEV-*`:** Zero anomalous scheduled task creations observed outside the `WKSTN-FIN-042` compromise window.
+
 ---
 
 ## 5. Conclusion & Operational Hand-Off

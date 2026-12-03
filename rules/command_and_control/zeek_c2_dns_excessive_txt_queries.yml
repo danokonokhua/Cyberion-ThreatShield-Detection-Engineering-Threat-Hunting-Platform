@@ -17,7 +17,12 @@ detection:
     selection:
         qtype_name: 'TXT'
         query|contains: '.'
-    condition: selection
+    filter_mail_auth:
+        query|startswith:
+            - '_dmarc.'
+            - '_spf.'
+            - '_domainkey.'
+    condition: selection and not filter_mail_auth
 falsepositives:
     - Legitimate SPF, DKIM, or DMARC record lookups performed by mail gateways or security scanners.
 level: medium

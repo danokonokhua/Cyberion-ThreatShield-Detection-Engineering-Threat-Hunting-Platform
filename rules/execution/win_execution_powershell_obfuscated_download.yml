@@ -43,7 +43,12 @@ detection:
             - 'IEX('
             - 'IEX ('
             - 'Invoke-Expression'
-    condition: selection_image and (selection_flags or selection_cradle)
+    filter_mecm_admin:
+        ParentImage|endswith:
+            - '\CcmExec.exe'
+            - '\SMS\bin\i386\smsexec.exe'
+        CommandLine|contains: 'C:\Windows\CCM\Cache\'
+    condition: selection_image and (selection_flags or selection_cradle) and not filter_mecm_admin
 falsepositives:
     - Legitimate administrative scripts or software deployment agents (SCCM/Intune) using obfuscation or quiet installation flags.
     - Automation tools (e.g., Ansible, Chocolatey) utilizing WebClient for authorized package retrieval.

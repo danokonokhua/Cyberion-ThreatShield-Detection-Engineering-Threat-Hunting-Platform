@@ -1,25 +1,13 @@
-title: Multi-Stage Correlation - Office Document Spawns Script Engine Followed by Outbound Connection
-id: c01a2b3c-4d5e-6f7a-8b9c-0d1e2f3a4015
+title: Office Application Spawning Script Interpreter
+id: c01a2b3c-4d5e-6f7a-8b9c-0d1e2f3a4011
+name: office_spawns_script
 status: production
-description: Correlates a Microsoft Office application (Word, Excel) spawning a script interpreter (powershell.exe, cmd.exe, wscript.exe) which subsequently triggers an outbound external network connection. This multi-event sequence represents high-confidence malicious macro initial execution.
-references:
-    - https://attack.mitre.org/techniques/T1566/001/
-    - https://attack.mitre.org/techniques/T1059/001/
-    - https://attack.mitre.org/techniques/T1105/
-author: Lead Detection Engineer, Cyberion Defense Labs
-date: 2026/11/28
-tags:
-    - attack.initial_access
-    - attack.execution
-    - attack.command_and_control
-    - attack.t1566.001
-    - attack.t1059.001
-    - attack.t1105
+description: Base detection for Microsoft Office applications spawning script interpreters.
 logsource:
-    category: correlation
+    category: process_creation
     product: windows
 detection:
-    event_1_process:
+    selection:
         ParentImage|endswith:
             - '\WINWORD.EXE'
             - '\EXCEL.EXE'
@@ -30,10 +18,55 @@ detection:
             - '\wscript.exe'
             - '\cscript.exe'
             - '\mshta.exe'
-    event_2_network:
+    condition: selection
+level: medium
+---
+title: Script Interpreter Outbound Network Connection
+id: c01a2b3c-4d5e-6f7a-8b9c-0d1e2f3a4012
+name: script_outbound_network
+status: production
+description: Base detection for script interpreters initiating outbound network connections.
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
         EventID: 3
         Initiated: 'true'
-    condition: event_1_process | event_2_network by ProcessGuid within 60s
+        Image|endswith:
+            - '\powershell.exe'
+            - '\cmd.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+    condition: selection
+level: low
+---
+title: Multi-Stage Correlation - Office Document Spawns Script Engine Followed by Outbound Connection
+id: c01a2b3c-4d5e-6f7a-8b9c-0d1e2f3a4015
+status: production
+description: Correlates a Microsoft Office application (Word, Excel) spawning a script interpreter (powershell.exe, cmd.exe, wscript.exe) which subsequently triggers an outbound external network connection within 60 seconds.
+references:
+    - https://attack.mitre.org/techniques/T1566/001/
+    - https://attack.mitre.org/techniques/T1059/001/
+    - https://attack.mitre.org/techniques/T1105/
+author: Daniel Okonohua, Lead Detection Engineer, Cyberion Defense Labs
+date: 2026/11/28
+tags:
+    - attack.initial_access
+    - attack.execution
+    - attack.command_and_control
+    - attack.t1566.001
+    - attack.t1059.001
+    - attack.t1105
+correlation:
+    type: temporal
+    rules:
+        - office_spawns_script
+        - script_outbound_network
+    group-by:
+        - ProcessGuid
+    timespan: 60s
 falsepositives:
     - Highly customized commercial Office plugins with embedded web update scripts (extremely rare in standard environments).
 level: critical
